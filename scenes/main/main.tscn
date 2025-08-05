@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://b0i5p7amrnqco"]
+
+[ext_resource type="Script" uid="uid://dvmgsibot6r64" path="res://scenes/main/main.gd" id="1_6q06x"]
+[ext_resource type="Texture2D" uid="uid://clovojoviy87d" path="res://assets/env/MainBG.png" id="1_hyk8p"]
+[ext_resource type="PackedScene" uid="uid://cekxsnfitv3wl" path="res://scenes/level_button/level_button.tscn" id="2_iuonh"]
+[ext_resource type="FontFile" uid="uid://cxdecgw8qm1ne" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_k2fmo"]
+[ext_resource type="AudioStream" uid="uid://ddn2vy2dbpq6b" path="res://assets/audio/birdsong.wav" id="4_l3cfh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l3cfh"]
+font = ExtResource("3_k2fmo")
+font_size = 96
+font_color = Color(0.651635, 0.900168, 0.684812, 1)
+outline_size = 2
+outline_color = Color(0.0728426, 0.0728426, 0.0728426, 1)
+shadow_size = 4
+shadow_color = Color(0.117647, 0.117647, 0.117647, 1)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6q06x")
+
+[node name="Sprite2D" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hyk8p")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 48
+
+[node name="LevelButton" parent="HBoxContainer" instance=ExtResource("2_iuonh")]
+layout_mode = 2
+
+[node name="LevelButton2" parent="HBoxContainer" instance=ExtResource("2_iuonh")]
+layout_mode = 2
+level_number = "2"
+
+[node name="LevelButton3" parent="HBoxContainer" instance=ExtResource("2_iuonh")]
+layout_mode = 2
+level_number = "3"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 73.0
+grow_horizontal = 2
+rotation = 0.0349066
+theme_override_constants/margin_top = 48
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "angry animals"
+label_settings = SubResource("LabelSettings_l3cfh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_l3cfh")
+autoplay = true
